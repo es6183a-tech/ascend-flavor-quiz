@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbf8f1" />
+  <meta name="description" content="Find your Ascend hard kombucha flavor: Fire or Ice." />
+  <title>ASCEND — Find Your Flavor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap');
+    :root{--ink:#29332f;--paper:#fbf8f1;--muted:#77827a;--fire:#e96d53;--ice:#65aaa1;--line:rgba(41,51,47,.16)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,sans-serif;min-height:100vh}
+    button{font:inherit;cursor:pointer}.shell{max-width:1120px;margin:auto;padding:28px 30px 34px;min-height:100vh;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}.wordmark{font:800 15px 'DM Mono',monospace;letter-spacing:.25em;text-transform:uppercase}.wordmark span{color:var(--fire)}.top-note{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    main{flex:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:8%;align-items:center;padding:54px 0 44px}.eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:28px;height:1px;background:var(--fire)}
+    h1{font:800 clamp(56px,8vw,106px)/.91 'Playfair Display',serif;letter-spacing:-.055em;margin:24px 0 22px}h1 em{font-style:italic;color:var(--fire)}.intro{max-width:370px;color:#65716a;font-size:15px;line-height:1.75;margin:0 0 30px}
+    .pills{display:flex;gap:9px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:30px;padding:9px 13px;font:10px 'DM Mono',monospace;letter-spacing:.07em;color:#56635c;text-transform:uppercase;background:rgba(255,255,255,.55)}
+    .quiz-card{border:1px solid rgba(41,51,47,.13);border-radius:5px;background:#fffdf8;padding:clamp(24px,4vw,42px);position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 18px 55px rgba(73,83,74,.07)}.quiz-card:after{content:'A /';position:absolute;right:-15px;bottom:-64px;font:800 180px 'Playfair Display',serif;color:rgba(101,170,161,.08);pointer-events:none}
+    .progress-row{display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.progress{height:3px;background:#e9e6dc;margin-top:14px}.progress span{display:block;height:100%;width:0;background:var(--fire);transition:width .3s}
+    .question-area{position:relative;z-index:1;padding:36px 0 28px}.q-kicker{font:10px 'DM Mono',monospace;color:var(--fire);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}h2{font:700 clamp(25px,3vw,34px)/1.18 'Playfair Display',serif;letter-spacing:-.025em;margin:0 0 24px;max-width:510px}
+    .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{min-height:68px;text-align:left;background:#fff;border:1px solid #e3e2d9;color:var(--ink);padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:.2s;position:relative;z-index:1}.answer:hover{border-color:var(--ice);transform:translateY(-2px)}.answer.selected{border-color:var(--fire);background:#fff1eb}.answer .arr{font-size:18px;color:var(--muted)}
+    .controls{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.back{border:0;background:none;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 0}.next{border:0;border-radius:2px;background:var(--ink);color:white;padding:15px 21px;font:700 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;transition:.2s}.next:disabled{opacity:.25;cursor:not-allowed}.next:not(:disabled):hover{background:var(--fire);color:white}
+    .result{display:none;position:relative;z-index:1}.result.show{display:block}.result-tag{font:10px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}.result h2{font:800 clamp(58px,8vw,88px)/.95 'Playfair Display',serif;margin:15px 0;letter-spacing:-.05em}.result h2.fire{color:var(--fire)}.result h2.ice{color:var(--ice)}.result p{max-width:420px;color:#65716a;line-height:1.75;font-size:14px}.result .note{font:10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted);margin-top:25px;text-transform:uppercase}.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.result-actions button{padding:14px 17px;border:1px solid var(--line);background:transparent;color:var(--ink);font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.result-actions button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+    footer{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:18px;color:#7b857e;font:9px/1.6 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}.age-gate{position:fixed;inset:0;background:rgba(251,248,241,.97);z-index:10;display:grid;place-items:center;padding:24px}.gate-card{max-width:470px;text-align:center;border:1px solid var(--line);background:#fffdf8;padding:42px 34px;box-shadow:0 18px 55px rgba(73,83,74,.09)}.gate-card .mini{font:10px 'DM Mono',monospace;letter-spacing:.18em;color:var(--fire)}.gate-card h2{font:700 38px 'Playfair Display',serif;margin:17px 0}.gate-card p{color:#65716a;font-size:13px;line-height:1.7}.gate-actions{display:flex;gap:10px;justify-content:center;margin-top:24px}.gate-actions button{padding:14px 18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.gate-actions button:first-child{background:var(--ink);color:white}
+    @media(max-width:760px){.shell{padding:22px 19px}main{grid-template-columns:1fr;gap:34px;padding:42px 0 32px}h1{font-size:clamp(60px,17vw,92px);margin:19px 0}.intro{font-size:14px}.quiz-card{min-height:430px;padding:24px}.answers{grid-template-columns:1fr}.answer{min-height:58px}.question-area{padding:28px 0 22px}footer{flex-direction:column;gap:7px}}
+  </style>
+</head>
+<body>
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card"><div class="mini">A QUICK CHECK BEFORE WE BEGIN</div><h2 id="gateTitle">Are you of legal drinking age?</h2><p>This experience is intended only for adults of legal drinking age where they live. Please enjoy responsibly. CBD products may be subject to local restrictions.</p><div class="gate-actions"><button id="yesAge">Yes, I'm of legal age</button><button id="noAge">No</button></div></div>
+  </div>
+  <div class="shell">
+    <header><div class="wordmark">ASCEND <span>///</span> HARD KOMBUCHA</div><div class="top-note">FIND YOUR FLAVOR · FIRE / ICE</div></header>
+    <main>
+      <section class="hero"><div class="eyebrow">Two moods. One perfect pour.</div><h1>Fire<br>or <em>Ice?</em></h1><p class="intro">A few quick questions. A little self-discovery. Find the Ascend hard kombucha flavor that matches your kind of energy.</p><div class="pills"><span class="pill">01 — Fire / Tequila + spice</span><span class="pill">02 — Ice / CBD + refresh</span></div></section>
+      <section class="quiz-card" aria-live="polite">
+        <div id="quizView"><div class="progress-row"><span id="stepLabel">Question 01 / 05</span><span id="percent">20%</span></div><div class="progress"><span id="progressBar"></span></div><div class="question-area"><div class="q-kicker">Let's get a read on you</div><h2 id="question">Your ideal first sip is…</h2><div class="answers" id="answers"></div></div><div class="controls"><button class="back" id="backBtn" disabled>← Back</button><button class="next" id="nextBtn" disabled>Next question ↗</button></div></div>
+        <div class="result" id="resultView"><div class="result-tag">Your flavor match is</div><h2 id="resultTitle">FIRE.</h2><p id="resultCopy"></p><div class="note" id="resultNote"></div><div class="result-actions"><button class="primary" id="retakeBtn">Retake the quiz ↗</button><button id="shareBtn">Copy my result</button></div></div>
+      </section>
+    </main>
+    <footer><span>ASCEND · Flavor is personal. Drink responsibly.</span><span>Legal drinking age required · Check local CBD laws</span><span>ASCEND Flavor Finder</span></footer>
+  </div>
+<script>
+  const questions = [
+    { q: 'Your ideal first sip is…', a: ['A little kick that wakes up the room.', 'Cool, crisp, and easygoing.'], v: [2,0] },
+    { q: 'Pick your plus-one for a night out.', a: ['The friend who turns up the heat.', 'The friend who keeps the vibe breezy.'], v: [2,0] },
+    { q: 'When it comes to flavor, you want…', a: ['Bold, bright, with a spicy edge.', 'Light, clean, and refreshing.'], v: [2,0] },
+    { q: 'Choose your kind of plot twist.', a: ['A little tequila-inspired mischief.', 'A fresh perspective and a softer landing.'], v: [2,0] },
+    { q: 'Your personal weather report?', a: ['Heatwave. Bring on the fire.', 'Blue skies. Keep it ice-cold.'], v: [2,0] }
+  ];
+  let current = 0, picks = [];
+  const $ = id => document.getElementById(id);
+  function render(){
+    const item=questions[current]; $('stepLabel').textContent=`Question ${String(current+1).padStart(2,'0')} / 05`; $('percent').textContent=`${Math.round((current+1)/questions.length*100)}%`; $('progressBar').style.width=`${(current+1)/questions.length*100}%`;
+    $('question').textContent=item.q; $('answers').innerHTML='';
+    item.a.forEach((label,i)=>{const b=document.createElement('button');b.className='answer'+(picks[current]===i?' selected':'');b.innerHTML=`<span>${label}</span><span class="arr">↗</span>`;b.addEventListener('click',()=>{picks[current]=i;render()});$('answers').appendChild(b)});
+    $('backBtn').disabled=current===0; $('nextBtn').disabled=picks[current]===undefined; $('nextBtn').textContent=current===questions.length-1?'Reveal my flavor ↗':'Next question ↗';
+  }
+  function finish(){let fire=0,ice=0;picks.forEach((p,i)=>{if(p===0)fire+=questions[i].v[0];else ice+=2});const isFire=fire>ice; $('quizView').style.display='none';$('resultView').classList.add('show');$('resultTitle').textContent=isFire?'FIRE.':'ICE.';$('resultTitle').className=isFire?'fire':'ice';$('resultCopy').textContent=isFire?'You like your flavor with a little edge. Fire brings tequila character and a spicy kick for a bold, lively taste. If that sounds like your kind of pour, Fire is calling.':'You’re all about the cool side of the flavor spectrum. Ice pairs a refreshing profile with CBD. If crisp and easygoing is your lane, Ice is your match.';$('resultNote').textContent=isFire?'TEQUILA CHARACTER · SPICY PROFILE':'CBD · REFRESHING PROFILE';}
+  $('nextBtn').addEventListener('click',()=>{if(picks[current]===undefined)return;if(current<questions.length-1){current++;render()}else finish()});
+  $('backBtn').addEventListener('click',()=>{if(current>0){current--;render()}});
+  $('retakeBtn').addEventListener('click',()=>{current=0;picks=[];$('quizView').style.display='block';$('resultView').classList.remove('show');render()});
+  $('shareBtn').addEventListener('click',async()=>{const txt=`My Ascend hard kombucha flavor match: ${$('resultTitle').textContent} — Fire or Ice Flavor Finder`;try{await navigator.clipboard.writeText(txt);$('shareBtn').textContent='Copied ✓'}catch(e){$('shareBtn').textContent=txt}});
+  $('yesAge').addEventListener('click',()=>{$('ageGate').style.display='none'});$('noAge').addEventListener('click',()=>{$('gateTitle').textContent='This one isn’t for you just yet.';$('ageGate').querySelector('p').textContent='Please come back when you are of legal drinking age.';$('ageGate').querySelector('.gate-actions').style.display='none'});
+  render();
+</script>
+</body>
+</html>
